@@ -2,8 +2,10 @@
 
     python jbhi_revision/analyze_crc.py
 
-Reads crc_second_dataset/tta (fixed random stream) and crc_second_dataset/tta_sorted (class-sorted
+Reads crc_nonorm/tta (fixed random stream) and crc_nonorm/tta_sorted (class-sorted
 stream), writes jbhi_revision/tables/crc_numbers.json and supp_crc.tex.
+The non-normalized source / normalized target is the stain-shift benchmark
+reported in the paper; crc_second_dataset/ holds the milder-shift variant.
 Help = frozen wrong -> adapted right (W->C). Harm = frozen right -> adapted wrong (C->W).
 CG-TENT: accept a TENT flip only when the Flip-TTA critic agrees with TENT, otherwise keep the frozen label.
 """
@@ -14,7 +16,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(os.path.dirname(HERE), "crc_second_dataset")
+SRC = os.path.join(os.path.dirname(HERE), "crc_nonorm")
 OUT = os.path.join(HERE, "tables")
 SEEDS = [1, 2, 3, 4, 5]
 METHODS = ["no_tta", "tent", "flip_tta", "eata", "shot"]

@@ -24,10 +24,10 @@ flip only when a four-view Flip-TTA critic agrees.
   harmed set is always a subset of the adapter's. It cuts TENT's harm by 86% and keeps most of the
   gain, at a cost of 1.02 pp against TENT.
 * **Second target center (Center-0)** shows the same direction for every effect.
-* **Second benchmark (NCT-CRC-HE-100K to CRC-VAL-HE-7K, colorectal, nine classes).** The shift is mild:
-  entropy-based adapters change only 1-7 of 7,180 predictions per seed, so there is almost no harm to
-  audit. The Camelyon17 harm pattern is therefore not universal. Results and code are in
-  `crc_second_dataset/` and `jbhi_revision/`.
+* **Second benchmark (NCT-CRC-HE-100K-NONORM to CRC-VAL-HE-7K, colorectal, nine classes).** The source is
+  non-normalized and the target normalized, so there is a real stain shift. Entropy-based adapters are
+  net-negative on average, and the gate limits their harm without turning them into a gain. Results and
+  code are in `crc_nonorm/` and `jbhi_revision/`; `crc_second_dataset/` keeps the milder-shift variant.
 
 ## Quick start (CPU only, no images needed)
 
@@ -47,7 +47,8 @@ default serif and the PNGs will not be byte-identical.
 | path | contents |
 |---|---|
 | `predictions/` | per-seed, per-method target predictions (npz): `center2`, `center0` (seeds 1-5), `eata_full` |
-| `crc_second_dataset/` | second benchmark: `tta/` (fixed random stream) and `tta_sorted/` (class-sorted stream) predictions for five methods and five seeds, training logs, split and stream order, environment record |
+| `crc_nonorm/` | stain-shift second benchmark reported in the paper: `tta/` (fixed random stream) and `tta_sorted/` (class-sorted stream) predictions for five methods and five seeds |
+| `crc_second_dataset/` | milder-shift variant: `tta/` and `tta_sorted/` predictions, training logs, split and stream order, environment record |
 | `tables/`, `data/`, `figures/` | CSVs, LaTeX fragments and figures of the Camelyon17 analysis |
 | `jbhi_revision/` | scripts and outputs for the journal version: Table I with both centers, added figures, second-benchmark analysis |
 | `revision_colab/` | outputs of the later Colab jobs (Center-1 threshold locking, Phikon online TTA, held-out budget, a fifth Center-0 seed, GPU timing) |
