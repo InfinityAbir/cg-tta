@@ -93,10 +93,12 @@ The predictions are enough to recompute every number in the paper.
 ## Scope
 
 The evidence comes from Camelyon17-WILDS (binary 96x96 patches, ten target slides per center), one
-supervised ViT-B/16 recipe and one small colorectal benchmark with a mild shift. The Camelyon17 stream
-is sorted, with all tumor patches first, and random orders halve the harm on one seed, so the harm counts
-describe that protocol. The gate's harm-subset property assumes a fixed adapter trajectory and is not a
-safety guarantee. The paper's limitations section and `docs/DETAILS.md` list the rest.
+supervised ViT-B/16 recipe and one small colorectal benchmark with a real stain shift. The primary
+Camelyon17 stream is slide-wise (slides randomized, patches shuffled within each slide); the label-sorted
+stream is a stress test and fully random orders a sensitivity check, and the error type of TENT's harm
+changes between them. On the colorectal shift TENT is net negative and the gate only limits the damage.
+The gate's harm-subset property assumes a fixed adapter trajectory and is not a safety guarantee. The
+paper's limitations section and `docs/DETAILS.md` list the rest.
 
 ## License and citation
 
