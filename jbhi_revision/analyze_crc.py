@@ -68,17 +68,17 @@ def write_table(res):
     def pm(d, scale=1.0, nd=2):
         return "%.*f$%spm$%.*f" % (nd, scale * d["mean"], BS, nd, scale * d["sd"])
 
-    top = [BS + "begin{tabular}{lcccccc}", BS + "toprule",
-           " & " + BS + "multicolumn{3}{c}{Random order} & " + BS + "multicolumn{3}{c}{Sorted order}" + BS + BS,
-           BS + "cmidrule(lr){2-4}" + BS + "cmidrule(lr){5-7}",
-           "Method & Acc (" + BS + "%) & Help & Harm & Acc (" + BS + "%) & Help & Harm" + BS + BS,
+    top = [BS + "begin{tabular}{lcccccccc}", BS + "toprule",
+           " & " + BS + "multicolumn{4}{c}{Random order} & " + BS + "multicolumn{4}{c}{Sorted order}" + BS + BS,
+           BS + "cmidrule(lr){2-5}" + BS + "cmidrule(lr){6-9}",
+           "Method & Acc (" + BS + "%) & BA (" + BS + "%) & Help & Harm & Acc (" + BS + "%) & BA (" + BS + "%) & Help & Harm" + BS + BS,
            BS + "midrule"]
     lines = list(top)
     for m in METHODS + ["cg_tent"]:
         row = [NAMES[m]]
         for tag in ("shuffled", "sorted"):
             s = res[tag]["summary"][m]
-            row += [pm(s["acc"], 100)]
+            row += [pm(s["acc"], 100), pm(s["ba"], 100)]
             row += ["--", "--"] if m == "no_tta" else [pm(s["help"], 1, 1), pm(s["harm"], 1, 1)]
         lines.append(" & ".join(row) + BS + BS)
         if m == "shot":
